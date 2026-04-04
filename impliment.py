@@ -19,7 +19,7 @@ def initialize_parameters(layer_dims):
 def linear_forward(A_prev,W,b):
     Z = np.dot(W,A_prev)+b
     return Z
-def forward_propergation(X,parameters,hidden_activation="relu"):
+def forward_propagation(X,parameters,hidden_activation="relu"):
     cache = {}
     A= X
     L = len(parameters)//2
@@ -31,14 +31,15 @@ def forward_propergation(X,parameters,hidden_activation="relu"):
             A= relu(Z)
         else:
             A = sigmoid(Z)
-        cache[f" Z[l]"]=Z
-        cache[f" A[l]"]= A
+        
+        cache[f"Z{l}"] = Z
+        cache[f"A{l}"]= A
     W = parameters[f"W{L}"]
     b = parameters[f"b{L}"]
     Z = linear_forward(A,W,b)
     AL = sigmoid(Z)
     cache[f"Z{L}"]= Z
-    cache[f"a{L}"]= AL
+    cache[f"A{L}"]= AL
     return AL,cache
 if __name__ == "__main__":
     # Network architecture: 3 inputs → 4 hidden → 4 hidden → 1 output
